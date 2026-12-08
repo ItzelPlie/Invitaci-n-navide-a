@@ -126,7 +126,7 @@ html,body{height:100%;height:100dvh}
   .tin{width:68px;left:-18px}
   .cane{right:-12px}
 
+}
   /* ocultar la barra de scroll de la invitación */
 #s3{scrollbar-width:none;-ms-overflow-style:none}
 #s3::-webkit-scrollbar{display:none}
-}
