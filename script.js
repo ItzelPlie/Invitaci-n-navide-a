@@ -114,3 +114,10 @@ document.getElementById('again').addEventListener('click',function(){
   s1.classList.remove('hidden');
   started=false;
 });
+
+// ---------- Ajuste del sobre al tamaño de pantalla ----------
+function fit(){
+  var es=Math.min(1.18,(innerWidth-70)/340,(innerHeight-60)/420);
+  document.documentElement.style.setProperty('--es',Math.max(.5,es).toFixed(3));
+}
+fit();addEventListener('resize',fit);
