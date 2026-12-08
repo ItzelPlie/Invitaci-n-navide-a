@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You’ve got mail – Silly Season Party</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Josefin+Sans:wght@600;700&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 46Q14 14 40 10Q52 9 54 22Q55 34 54 46Z' fill='%23d4192c'/%3E%3Cpath d='M40 10Q52 9 54 22Q55 34 54 46H44Q48 28 40 10Z' fill='%23a30f1d'/%3E%3Crect x='5' y='42' width='54' height='15' rx='7.5' fill='%23fff'/%3E%3Ccircle cx='52' cy='13' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<button id="mute" aria-label="Music on/off">🔊</button>
+
+<div class="stage">
+  <!-- Scene 1: mailbox -->
+  <div class="scene" id="s1">
+    <div id="mail" role="button" tabindex="0" aria-label="Open the invitation">
+      <svg viewBox="-30 0 400 320" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="165" cy="304" rx="190" ry="16" fill="#fff"/>
+        <path d="M240 306Q290 280 345 306Z M-20 306Q30 284 80 306Z" fill="#fff"/>
+        <rect x="138" y="226" width="36" height="78" fill="#7a0a14"/>
+        <rect x="138" y="226" width="12" height="78" fill="#5c0710"/>
+        
+        <path d="M22 232V160Q22 80 104 80H210Q266 80 266 160V232Z" fill="#c1121f"/>
+        <path d="M22 232V200H266V232Z" fill="#a30f1d"/>
+        <path d="M60 80H210Q266 80 266 160V190Q240 120 190 100Q130 82 60 80Z" fill="#e0303c" opacity=".55"/>
+        <path d="M22 160Q22 80 104 80" stroke="#8e0c18" stroke-width="3" fill="none"/>
+        <rect x="246" y="106" width="20" height="124" rx="8" fill="#3d0610"/>
+        <g id="door"><rect x="244" y="106" width="22" height="126" rx="8" fill="#8e0c18"/><rect x="248" y="112" width="4" height="114" rx="2" fill="#b3121f"/><circle cx="256" cy="172" r="6" fill="#f2c94c"/><circle cx="254.5" cy="170.5" r="2" fill="#fff3b0"/></g>
+        <path d="M12 130Q14 70 104 66H212Q276 68 278 130Q268 112 254 120Q242 98 222 114Q204 96 184 114Q164 98 144 114Q124 98 104 114Q84 98 66 114Q46 100 12 130Z" fill="#fff"/>
+        <g fill="#fff"><circle cx="40" cy="128" r="5"/><circle cx="240" cy="132" r="5"/></g>
+        <g id="flag"><rect x="170" y="94" width="22" height="124" rx="3" fill="#ff3d9a"/><rect x="170" y="94" width="66" height="26" rx="3" fill="#ff3d9a"/><rect x="174" y="98" width="58" height="5" rx="2" fill="#ff8fc2" opacity=".7"/></g>
+        <text x="40" y="150" fill="#fff" font-family="Mountains of Christmas,cursive" font-size="27" font-weight="700" transform="rotate(-6 40 -100)">Tienes</text>
+        <text x="52" y="184" fill="#fff" font-family="Mountains of Christmas,cursive" font-size="32" font-weight="700" transform="rotate(-6 52 184)">un correo</text>
+        <path d="M120 196l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>
+        <g><path d="M2 240V196Q2 172 22 172Q40 172 40 190" stroke="#d4192c" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M2 240V196Q2 172 22 172Q40 172 40 190" stroke="#fff" stroke-width="11" fill="none" stroke-dasharray="6 9"/></g>
+        <g><path d="M30 262Q40 240 60 252Q50 268 30 262Z" fill="#1f7a4d"/><path d="M62 250Q76 232 88 252Q76 264 62 250Z" fill="#2c8f5a"/><circle cx="52" cy="268" r="9" fill="#e0245e"/><circle cx="68" cy="272" r="9" fill="#c1121f"/></g>
+        <g><rect x="298" y="226" width="14" height="9" fill="#e8c36a"/><circle cx="305" cy="268" r="34" fill="#e0245e"/><path d="M274 256Q305 276 336 256M272 274Q305 294 338 274" stroke="#ffb6d0" stroke-width="7" fill="none"/></g>
+        <g><rect x="262" y="252" width="10" height="7" fill="#e8c36a"/><circle cx="267" cy="280" r="22" fill="#ff7fb0"/><path d="M248 274Q267 286 286 274" stroke="#fff" stroke-width="4" fill="none"/></g>
+        <g fill="#fff"><circle cx="300" cy="40" r="3"/><circle cx="340" cy="70" r="2.5"/><circle cx="-4" cy="60" r="2.5"/><path d="M296 90l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M60 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+      </svg>
+    </div>
+    <div class="hint script">Presiona para abrir<br>el buzón mágico…</div>
+  </div>
+
+  <!-- Scene 2: envelope -->
+  <div class="scene hidden" id="s2">
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="flap"></div>
+      <div class="mini candy">
+        <div class="paper">
+          <svg class="stamps" viewBox="0 0 130 60"><g fill="none" stroke="#7a0a14" stroke-width="1.2"><circle cx="30" cy="30" r="17"/><path d="M6 24Q18 18 30 24T54 24M6 34Q18 28 30 34T54 34"/></g><rect x="60" y="6" width="32" height="42" fill="#e0245e" stroke="#fff" stroke-width="3"/><rect x="68" y="22" width="16" height="12" fill="#ffb6d0"/><path d="M76 22v12M68 28h16" stroke="#e0245e" stroke-width="2"/><rect x="96" y="6" width="30" height="42" fill="#8e0c18" stroke="#fff" stroke-width="3"/><path d="M104 40V22Q104 14 112 14Q118 14 118 20" stroke="#fff" stroke-width="3" fill="none"/></svg>
+          <div class="msg script">Para<br>el<br>POZOLES</div>
+        </div>
+        <svg class="tin" viewBox="0 0 70 50"><ellipse cx="35" cy="34" rx="31" ry="14" fill="#8e0c18"/><rect x="4" y="22" width="62" height="12" fill="#b3121f"/><ellipse cx="35" cy="22" rx="31" ry="13" fill="#d4192c"/><ellipse cx="35" cy="21" rx="22" ry="8" fill="#ff86b6"/><circle cx="30" cy="12" r="6" fill="#fff"/><path d="M26 10Q32 0 44 8Q36 16 26 10Z" fill="#2c8f5a"/></svg>
+        <svg class="cane" viewBox="0 0 40 70"><path d="M10 66V24Q10 6 24 6Q34 6 34 18" stroke="#d4192c" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M10 66V24Q10 6 24 6Q34 6 34 18" stroke="#fff" stroke-width="10" fill="none" stroke-dasharray="6 8"/></svg>
+      </div>
+      <div class="pocket"></div>
+      <svg class="drip" viewBox="0 0 340 240"><g fill="#fff" stroke="#f0d3de" stroke-width="1.5"><path d="M-8 10Q-8 -6 14 -4Q24 40 86 78Q104 90 128 108Q150 122 172 128Q196 122 220 108Q244 90 262 78Q316 40 326 -4Q348 -6 348 10L348 34Q336 46 322 50Q290 74 252 100Q226 122 196 140Q184 152 172 140Q150 152 146 140Q112 122 86 100Q50 74 18 50Q4 46 -8 34Z"/><path d="M-8 52Q-8 28 12 24Q22 70 60 98Q36 114 12 106Q-8 100 -8 52Z"/><path d="M348 52Q348 28 328 24Q318 70 280 98Q304 114 328 106Q348 100 348 52Z"/></g><g fill="#fff"><circle cx="64" cy="100" r="7"/><circle cx="276" cy="100" r="7"/><circle cx="130" cy="144" r="6"/><circle cx="212" cy="146" r="6"/></g><g><rect x="14" y="40" width="9" height="6" fill="#e8c36a"/><circle cx="19" cy="62" r="17" fill="#e0245e"/><path d="M4 56Q19 68 34 56" stroke="#ffb6d0" stroke-width="4" fill="none"/></g><g><rect x="296" y="168" width="14" height="9" fill="#e8c36a"/><circle cx="303" cy="204" r="30" fill="#e0245e"/><path d="M276 194Q303 212 330 194M275 210Q303 228 331 210" stroke="#ffb6d0" stroke-width="6" fill="none"/><rect x="236" y="194" width="10" height="7" fill="#e8c36a"/><circle cx="241" cy="218" r="20" fill="#ff7fb0"/><path d="M224 210Q241 222 258 210M224 224Q241 236 258 224" stroke="#fff" stroke-width="4" fill="none"/></g></svg>
+    </div>
+  </div>
+
+  <!-- Scene 3: invitation -->
+  <div class="scene hidden" id="s3">
+    <div class="invite-wrap invite">
+      <p class="top script">¡¡ Estas Coordialmente invitado<br>a celebrar la temporada más divertida &amp;<br>otro año mágico juntos !!</p>
+      <div class="candy"><div class="paper">
+        <svg class="holly" viewBox="0 0 80 70"><path d="M8 38Q22 6 44 30Q34 40 8 38Z" fill="#b3121f"/><path d="M72 40Q60 6 38 30Q50 42 72 40Z" fill="#8e0c18"/><circle cx="34" cy="48" r="11" fill="#e0245e"/><circle cx="52" cy="52" r="10" fill="#c0182a"/></svg>
+        <p class="caps"><span class="line">Sabado 12 de Diciembre</span><span class="line">4pm – Hasta el amanecer</span></p>
+        <p class="caps"><span class="line">En mi casa</span></p>
+        <p class="dress script">Codigo de Vestimenta:</p>
+        <p class="caps">Pijamas divertidas &amp; locas</p>
+        <p class="caps" style="margin-bottom:0"><span class="line">Cupo limitado a 1 persona (tú).</span><span class="line">RSVP: Con un mensaje &amp; un beso. ❤️</span></p>
+        <svg class="orn" viewBox="0 0 50 62"><rect x="19" y="0" width="12" height="9" fill="#e8c36a"/><circle cx="25" cy="37" r="24" fill="#e0245e"/><path d="M3 30Q25 44 47 30M2 42Q25 56 48 42" stroke="#ffb6d0" stroke-width="5" fill="none"/></svg>
+      </div></div>
+    </div>
+    <button id="again" class="again" aria-label="Volver al inicio">↺ Volver al inicio</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

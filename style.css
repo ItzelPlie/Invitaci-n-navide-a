@@ -1,0 +1,102 @@
+:root{--red:#b3121f;--deep:#8e0c18;--pink:#f7b7cf;--hot:#ff4f93;--cream:#fff6f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 20%,#fbd3e2,#f4a9c6 70%,#ee8fb6);font-family:'Josefin Sans',Arial,sans-serif;color:var(--red);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.script{font-family:'Mountains of Christmas','Brush Script MT',cursive;font-weight:700}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:30;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;background:rgba(255,255,255,.7);color:var(--red);cursor:pointer;display:none}
+.stage{position:relative;width:min(92vw,380px);height:min(86vh,600px)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s,transform .9s}
+.hidden{opacity:0;pointer-events:none;transform:scale(.9)}
+/* mailbox */
+#mail{cursor:pointer}
+#mail svg{width:100%;max-width:340px;animation:bob 3s ease-in-out infinite}
+#flag{transform-origin:196px 120px;transition:transform .7s}
+#mail.open #flag{transform:rotate(80deg)}
+#mail.open svg{animation:none}
+.hint{font-size:30px;line-height:1.1;text-align:center;margin-top:18px;animation:pulse 2s infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes pulse{50%{opacity:.55}}
+/* envelope */
+.env{position:relative;width:300px;height:200px;margin-top:80px}
+.env>*{position:absolute}
+.back{inset:0;background:var(--deep);border-radius:6px}
+.flap{left:0;top:0;width:100%;height:60%;background:#c0182a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s .2s,z-index 0s .6s;z-index:5;box-shadow:inset 0 0 0 0}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.pocket{inset:0;background:var(--red);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:4;border-radius:6px}
+.snowcap{left:-6px;right:-6px;top:-10px;height:34px;z-index:6;background:#fff;border-radius:20px 20px 30px 30px/20px 20px 34px 34px;opacity:.95;clip-path:polygon(0 0,100% 0,100% 55%,90% 85%,78% 55%,64% 90%,50% 60%,36% 92%,22% 58%,10% 88%,0 55%)}
+.mini{left:18px;right:18px;top:14px;height:170px;z-index:2;transition:transform 1.3s .9s cubic-bezier(.3,1.3,.5,1)}
+.env.open .mini{transform:translateY(-120px)}
+.candy{padding:10px;background:repeating-linear-gradient(45deg,#d4192c 0 10px,#ff86b6 10px 20px);border-radius:4px;box-shadow:0 8px 24px rgba(120,0,30,.3)}
+.paper{background:var(--cream);border-radius:2px;text-align:center}
+.mini .paper{height:100%;display:flex;align-items:center;justify-content:center;font-size:30px;padding:10px;line-height:1.1}
+/* invite */
+.invite{width:100%;max-height:100%}
+.invite .candy{padding:14px}
+.invite .paper{padding:26px 18px 22px;position:relative}
+.top{font-size:23px;line-height:1.15;margin:0 0 18px}
+.caps{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;line-height:1.7;margin:0 0 14px}
+.dress{font-size:24px;margin:2px 0 0}
+.orn{position:absolute;left:-26px;bottom:-30px;width:50px}
+.holly{position:absolute;right:-30px;top:-34px;width:76px}
+.invite-wrap{opacity:0;transform:translateY(30px) scale(.92);transition:opacity 1s,transform 1s}
+#s3.show .invite-wrap{opacity:1;transform:none}
+.line{display:block}
+
+/* ---- v2: más grande, sobre abierto con nieve ---- */
+.stage{width:min(96vw,460px);height:min(94vh,780px)}
+#mail svg{max-width:min(100%,460px);width:100%}
+.hint{font-size:40px;margin-top:10px}
+.env{width:340px;height:240px;margin-top:150px;transform:scale(1.18)}
+.back{background:#7e0a16}
+.flap{background:#a30f1d}
+.pocket{background:#b3121f}
+.mini{left:16px;right:16px;top:8px;height:210px;overflow:visible}
+.env.open .mini{transform:translateY(-150px)}
+.mini .paper{position:relative;height:100%;display:block;padding:8px 10px;font-size:inherit}
+.stamps{position:absolute;right:6px;top:6px;width:150px}
+.msg{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:32px;line-height:1.05}
+.tin{position:absolute;left:-26px;top:-22px;width:80px}
+.cane{position:absolute;right:-18px;top:-26px;width:44px;transform:rotate(14deg)}
+.drip{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:6;pointer-events:none}
+.snowcap{display:none}
+.top{font-size:29px}
+.caps{font-size:17px}
+.dress{font-size:28px}
+
+#flag{transform-origin:145px 92px}
+#mail.open #flag{transform:rotate(-14deg)}
+
+/* ---- v3: buzón con forma, puerta que se abre ---- */
+.stage{width:min(98vw,540px)}
+#mail svg{max-width:min(100%,540px)}
+#flag{transform-origin:181px 216px;transition:transform .8s}
+#mail.open #flag{transform:rotate(24deg)}
+#door{transform-origin:266px 232px;transition:transform .9s .3s}
+#mail.open #door{transform:rotate(88deg)}
+.hint{font-size:44px}
+
+/* ---- v4: invitación final más parecida a la referencia ---- */
+.invite{width:100%}
+.invite .top{font-size:35px;color:#c1121f;text-align:center;margin:0 0 22px;line-height:1.15}
+.invite .candy{position:relative;padding:20px;background:repeating-linear-gradient(45deg,#d4192c 0 12px,#ff6fae 12px 24px);border-radius:6px;box-shadow:0 10px 26px rgba(150,0,50,.25)}
+.invite .paper{position:static;padding:34px 16px 32px;background:#fbf1ee}
+.invite .caps{font-size:19px;letter-spacing:.16em;line-height:1.9;margin:0 0 24px;color:#b3121f}
+.invite .dress{font-size:31px;margin:0 0 2px;color:#b3121f}
+.invite .holly{width:100px;right:-38px;top:-48px;z-index:3}
+.invite .orn{width:64px;left:-34px;bottom:-42px;z-index:3}
+@media(max-height:720px){.invite .top{font-size:28px;margin-bottom:14px}.invite .caps{font-size:16px;margin-bottom:16px}.invite .paper{padding:22px 14px 22px}}
+
+/* ---- v5: botón discreto para volver al inicio ---- */
+.again{margin-top:34px;border:0;background:rgba(255,255,255,.55);color:#b3121f;font:600 13px 'Josefin Sans',Arial,sans-serif;letter-spacing:.08em;padding:7px 14px;border-radius:20px;cursor:pointer;opacity:0;transition:opacity 1s 2.2s,background .3s}
+#s3.show .again{opacity:.75}
+#s3.show .again:hover{opacity:1;background:rgba(255,255,255,.85)}
+
+/* ---- v6: buzón más grande ---- */
+#mail{flex:none;width:min(118vw,780px,130vh)}
+#mail svg{width:100%;max-width:none}
+#s1 .hint{margin-top:-6px}
+
+/* ---- v7: apertura del buzón más lenta ---- */
+#flag{transition:transform 1.4s}
+#door{transition:transform 1.5s .5s}
